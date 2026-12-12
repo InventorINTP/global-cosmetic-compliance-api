@@ -1,0 +1,71 @@
+{
+  "verdict": "flagged",
+  "findings": [
+    {
+      "ingredient": "Butylphenyl Methylpropional",
+      "jurisdiction": "EU",
+      "severity": "prohibited",
+      "rule": "Regulation (EC) 1223/2009 Annex II, ref 1666",
+      "matched_name": "2-(4-tert-butylbenzyl) propionaldehyde",
+      "conditions": {}
+    },
+    {
+      "ingredient": "Chloroform",
+      "jurisdiction": "US",
+      "severity": "prohibited",
+      "rule": "21 CFR 700.18",
+      "matched_name": "chloroform",
+      "conditions": {}
+    },
+    {
+      "ingredient": "Chloroform",
+      "jurisdiction": "EU",
+      "severity": "prohibited",
+      "rule": "Regulation (EC) 1223/2009 Annex II, ref 366",
+      "matched_name": "Chloroform",
+      "conditions": {}
+    },
+    {
+      "ingredient": "FictionalKoreaOnlyIngredient",
+      "jurisdiction": "KR",
+      "severity": "restricted",
+      "rule": "Listed in MFDS restricted-ingredient dataset; confirm against MFDS Notice No. 2026-19 (2026-03-18)",
+      "matched_name": "FictionalKoreaOnlyIngredient",
+      "conditions": {
+        "mfds_record": {
+          "name": "FictionalKoreaOnlyIngredient",
+          "cas": "0000-00-0"
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "source": "FDA rules snapshot (21 CFR 700, 250.250, 74 subpart C)",
+      "jurisdiction": "US",
+      "status": "checked",
+      "detail": "Curated snapshot; CI numbers other than four common dyes are not mapped.",
+      "reference": "https://www.fda.gov/cosmetics/laws-regulations/prohibited-restricted-ingredients"
+    },
+    {
+      "source": "EU CosIng annex export (c) European Union",
+      "jurisdiction": "EU",
+      "status": "checked",
+      "detail": "Annex II: 28/08/2026; Annex III: 28/08/2026",
+      "reference": "https://api.tech.ec.europa.eu/cosing20/1.0/api/annexes/II/export-csv"
+    },
+    {
+      "source": "MFDS restricted ingredients",
+      "jurisdiction": "KR",
+      "status": "checked",
+      "detail": "local CSV",
+      "reference": "https://www.data.go.kr/data/15111772/openapi.do"
+    }
+  ],
+  "ingredients_checked": 4,
+  "product_type": "leave_on",
+  "matching": "exact name / CAS match; botanical synonyms and group entries may be missed",
+  "scope": "EU Annex II and III only; Annex IV-VI (colourants, preservatives, UV filters) are not checked",
+  "disclaimer": "Screening aid only. Not legal, medical or regulatory advice. 'no_match' means nothing matched in the sources marked 'checked'; it is not a clearance.",
+  "provider": "ClearLabel Labs / InventorINTP"
+}

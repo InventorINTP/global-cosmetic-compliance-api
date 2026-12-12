@@ -1,0 +1,48 @@
+{
+  "title": "Global Cosmetic Compliance API",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "ingredients": {
+      "title": "Ingredients",
+      "description": "INCI names or CAS numbers",
+      "type": "array",
+      "editor": "stringList",
+      "prefill": [
+        "Water",
+        "Hydroquinone"
+      ]
+    },
+    "product_type": {
+      "title": "Product type",
+      "description": "Product type",
+      "type": "string",
+      "editor": "select",
+      "enum": [
+        "unspecified",
+        "leave_on",
+        "rinse_off",
+        "lip",
+        "eye_area",
+        "aerosol"
+      ],
+      "default": "unspecified"
+    },
+    "mfdsRestrictApiUrl": {
+      "title": "mfdsRestrictApiUrl",
+      "description": "Exported as MFDS_RESTRICT_API_URL. Optional.",
+      "type": "string",
+      "editor": "textfield"
+    },
+    "dataGoKrServiceKey": {
+      "title": "dataGoKrServiceKey",
+      "description": "Stored encrypted; exported as DATA_GO_KR_SERVICE_KEY.",
+      "type": "string",
+      "editor": "textfield",
+      "isSecret": true
+    }
+  },
+  "required": [
+    "ingredients"
+  ]
+}
