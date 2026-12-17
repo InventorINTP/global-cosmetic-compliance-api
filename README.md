@@ -2,6 +2,53 @@
 
 *by ClearLabel Labs / InventorINTP*
 
+[![RapidAPI — free tier 100 requests/month](https://img.shields.io/badge/RapidAPI-Try%20free%20%C2%B7%20100%20req%2Fmo-0072FF?logo=rapid&logoColor=white)](https://rapidapi.com/inventorintp/api/global-cosmetic-compliance-api)
+
+**▶ Try it on RapidAPI — free tier 100 requests/month, hosted and key-managed by RapidAPI:** <https://rapidapi.com/inventorintp/api/global-cosmetic-compliance-api>
+
+### 30-second quickstart (RapidAPI — no deploy)
+
+Subscribe to the free BASIC plan on [RapidAPI](https://rapidapi.com/inventorintp/api/global-cosmetic-compliance-api), copy your `x-rapidapi-key`, then run:
+
+```bash
+curl -s -X POST "https://global-cosmetic-compliance-api.p.rapidapi.com/v1/screen" \
+  -H "content-type: application/json" \
+  -H "x-rapidapi-host: global-cosmetic-compliance-api.p.rapidapi.com" \
+  -H "x-rapidapi-key: YOUR_RAPIDAPI_KEY" \
+  -d '{"ingredients":["Water","Butylphenyl Methylpropional","Chloroform","Phenoxyethanol"],"product_type":"leave_on"}'
+```
+
+```python
+import requests
+
+response = requests.post(
+    "https://global-cosmetic-compliance-api.p.rapidapi.com/v1/screen",
+    headers={
+        "content-type": "application/json",
+        "x-rapidapi-host": "global-cosmetic-compliance-api.p.rapidapi.com",
+        "x-rapidapi-key": "YOUR_RAPIDAPI_KEY",
+    },
+    json={
+        "ingredients": ["Water", "Butylphenyl Methylpropional", "Chloroform", "Phenoxyethanol"],
+        "product_type": "leave_on",
+    },
+    timeout=60,
+)
+print(response.json()["verdict"])
+# → "flagged"
+```
+
+**Plans**
+
+| Plan | Price | Requests / month |
+|---|---|---|
+| BASIC | $0 | 100 |
+| PRO | $19 | 2,000 |
+| ULTRA | $79 | 15,000 |
+
+Quotas are enforced per month with no overage fee: a request beyond the quota is refused until the next period. The free-tier backend runs on a Render instance that may sleep when idle, so the first call after a quiet period can take ~15–30 s; later calls are fast.
+
+
 ## One ingredient list, three regulators
 
 A formula that sells in one market can be restricted in the next. The US, EU and Korea keep separate lists in separate formats and two languages. This API takes one INCI list and returns, per ingredient, what each jurisdiction's source says, with the rule number your regulatory team can open and check.
@@ -15,7 +62,7 @@ A formula that sells in one market can be restricted in the next. The US, EU and
 > **Disclaimer.** This API provides automated screening / reference lookup only and does NOT constitute legal, regulatory, medical, or compliance advice. Absence of a match ('not found' / 'pass') does not guarantee legal compliance or absence of restrictions. Users are solely responsible for independent verification against official sources and qualified legal counsel.
 
 
-## Quick start
+## Run locally (self-host)
 
 ```bash
 pip install -r requirements-dev.txt
@@ -182,3 +229,20 @@ Response:
 This API provides automated screening / reference lookup only and does NOT constitute legal, regulatory, medical, or compliance advice. Absence of a match ('not found' / 'pass') does not guarantee legal compliance or absence of restrictions. Users are solely responsible for independent verification against official sources and qualified legal counsel.
 
 Every response repeats this text in its `disclaimer` field.
+
+---
+
+## More regulatory APIs from ClearLabel Labs
+
+| API | What it screens | RapidAPI |
+|---|---|---|
+| **Regulatory Data API** | Korea MFDS cosmetics + food recalls / inspection failures / enforcement, openFDA aesthetic devices, SEC EDGAR — REST + MCP | [Try free](https://rapidapi.com/inventorintp/api/regulatory-data-api) |
+| **Global Cosmetic Compliance API** | Cosmetic ingredients across US, EU CosIng and Korea MFDS Notice 2026-19 | [Try free](https://rapidapi.com/inventorintp/api/global-cosmetic-compliance-api) |
+| **Global Supplement Compliance API** | Supplement ingredients and disease claims (US FDA / EU / Korea) | [Try free](https://rapidapi.com/inventorintp/api/global-supplement-compliance-api) |
+| **FDA MedSpa Device Warning API** | 510(k) clearances, MAUDE adverse events, recalls, warning letters | [Try free](https://rapidapi.com/inventorintp/api/fda-medspa-device-warning-api) |
+| **US Healthcare HIPAA FTC Guard** | HIPAA PHI and FTC 16 CFR 465 pre-publication check for review replies and promotions | [Try free](https://rapidapi.com/inventorintp/api/us-healthcare-hipaa-ftc-guard) |
+| **Global Sanctions KYB Bridge** | OFAC SDN, EU list, GLEIF LEI, Korea NTS/FSC registry | [Try free](https://rapidapi.com/inventorintp/api/global-sanctions-kyb-bridge) |
+| **Korea Supplement Verify API** | 46,807 MFDS health-functional-food products | [Try free](https://rapidapi.com/inventorintp/api/korea-supplement-verify-api1) |
+| **Korea Business Verify API** | NTS business registration status, single + batch (100) | [Try free](https://rapidapi.com/inventorintp/api/korea-business-verify-api) |
+
+All are free to try (100 requests / month) and live on RapidAPI.
